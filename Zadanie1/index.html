@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteka Filmów</title>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; padding: 20px; background: #eee; }
+        .film-card { background: white; padding: 1rem; margin: 1rem 0; border-radius: 8px; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+
+    <div id="root"></div>
+
+    <script>
+     
+        const FILMS = [
+            { id: 1, title: 'Oppenheimer',       year: 2023, genre: 'Dramat',  rating: 5, watched: true  },
+            { id: 2, title: 'Dune: Część druga', year: 2024, genre: 'Sci-Fi',  rating: 4, watched: false },
+            { id: 3, title: 'Past Lives',        year: 2023, genre: 'Romans',  rating: 5, watched: true  },
+            { id: 4, title: 'Poor Things',       year: 2023, genre: 'Komedia', rating: 4, watched: false },
+        ];
+
+        //Komponenty
+        function App() {
+            return React.createElement('div',null,
+                React.createElement('h1', null, "🎬 Biblioteka Filmów"),
+
+                // wersja poprawna, bez ostrzeżenia FILMS.map(film => React.createElement(FilmCard, { key: film.id, ...film }))
+                FILMS.map(film => React.createElement(FilmCard, { ...film }))
+        )
+            
+        }
+
+
+        function RatingStars({rating}) {
+                const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+            return React.createElement('span',null,stars);
+        }
+
+        function FilmCard({title,year,genre,rating,watched}) {
+            return React.createElement('div',{className: 'film-card'},
+                React.createElement('h3',null,`${title} ${year}`),
+                React.createElement('span',null, `${genre}`),
+                React.createElement('br'),
+                React.createElement(RatingStars, {rating}),
+                watched ? React.createElement('p', null, '✓ Obejrzany') : null
+            );
+        
+        }
+
+        //Weryfikacja RatingStars
+        console.log(React.createElement('span',null,'★★★☆☆'))
+
+        //Weryfikacja FilmCard
+        console.log(React.createElement(FilmCard, {title: 'Test', year: 2024, genre: 'Dramat', rating: 3, watched: false}));
+
+        //Punkt montowania
+        ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+
+    </script>
+</body>
+</html>
