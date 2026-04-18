@@ -1,7 +1,5 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
+import { jsx as _jsx } from 'react/jsx-runtime'
 import './App.css'
 
 const FILMS = [
@@ -21,6 +19,10 @@ const GENRE_COLORS = {
 
 function App({films = FILMS}) {
   const [count, setCount] = useState(0)
+
+     
+
+
   const watchedList = films.filter(film => film.watched);
   const notWatchedList = films.filter(film => !film.watched);
 
@@ -35,6 +37,10 @@ function App({films = FILMS}) {
 }
 
 function FilmList({title, films}) {
+
+
+
+
   return (
     <>
       <h2>{title}</h2>
@@ -60,7 +66,8 @@ function RatingStars({ rating = 3 }) {
 }
 
 function FilmCard({title,year,genre,rating,watched}) {
-
+    //Test do sprawozdania
+ console.log({title});
 
   return (
     <div>
@@ -93,4 +100,8 @@ function WatchedBadge ({watched}) {
   )
 }
 
+        console.log(FilmCard, {title: 'Test', year: 2024, genre: 'Dramat', rating: 3, watched: false});
+
+
 export default App
+
